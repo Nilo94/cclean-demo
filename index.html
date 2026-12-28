@@ -122,9 +122,9 @@ lb:"Éditeur : {ID}. Hébergeur : Hébergeur Exemple (fictif).|Titular: {ID}. Al
 ck:"Ce site n’utilise aucun cookie de suivi ni outil de mesure d’audience.|Este sitio no usa cookies de seguimiento ni analítica.|Questo sito non usa cookie di tracciamento né strumenti statistici.|This site uses no tracking cookies or analytics.|Diese Website nutzt keine Tracking-Cookies oder Analysetools.",
 slog:"Qualité, sérieux et attention personnalisée|Calidad, seriedad y atención personalizada|Qualità, serietà e attenzione personalizzata|Quality, reliability and personal attention|Qualität, Zuverlässigkeit und persönliche Betreuung",
 zone:"Zone d’intervention : Alicante et environs|Zona de trabajo: Alicante y alrededores|Zona di lavoro: Alicante e dintorni|Service area: Alicante and surroundings|Einsatzgebiet: Alicante und Umgebung"};
-const hero=document.getElementById("heroimg"),heroSource=document.querySelector('img[alt="Salon propre et lumineux"]');
+const hero=document.getElementById("heroimg"),heroSource=document.querySelector('img[alt="Salon propre et lumineux"]:not(#heroimg)');
 if(hero&&heroSource)hero.src=heroSource.src;
-document.querySelectorAll(".ba").forEach(x=>x.src=document.getElementById("heroimg").src);
+if(hero?.src)document.querySelectorAll(".ba").forEach(x=>x.src=hero.src);
 const $=s=>document.querySelector(s),codes=["fr","es","it","en","de"];
 function set(i){document.documentElement.lang=codes[i];$("#lang").value=i;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t].split("|")[i].replace("{ID}",ID))}
 $("#lang").onchange=e=>set(+e.target.value);
